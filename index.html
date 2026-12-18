@@ -17,7 +17,7 @@ canvas{width:100%;height:100%;display:block}.caption{position:absolute;left:0;ri
 <script>
 (()=>{
 const c=document.getElementById('art'),ctx=c.getContext('2d');let W=900,H=1600,dpr=1,start=performance.now(),paused=false,pauseAt=0,elapsed=0;
-function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);W=c.width;H=c.height;ctx.setTransform(dpr,0,0,dpr,0,0);W=r.width;H=r.height}
+function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);const scale=Math.min(c.width/900,c.height/1600);const ox=(c.width-900*scale)/2,oy=(c.height-1600*scale)/2;ctx.setTransform(scale,0,0,scale,ox,oy);W=900;H=1600}
 new ResizeObserver(resize).observe(c);resize();
 const rand=(a,b)=>a+Math.random()*(b-a),ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function glow(x,y,r,col){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
